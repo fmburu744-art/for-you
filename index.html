@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Victorious</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;min-height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(-45deg,#ff5f9e,#ff2e63,#7b2ff7,#ff8fb1);background-size:400% 400%;animation:bg 12s ease infinite}
+@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.screen{display:none;width:100%;padding:16px;position:relative}
+.screen.active{display:block;animation:fadeIn .6s}
+@keyframes fadeIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+h1{font-size:clamp(1.6rem,5vw,2.8rem);text-shadow:0 0 20px rgba(255,255,255,.7),0 4px 10px rgba(0,0,0,.3);margin:14px 0 8px}
+.sub{opacity:.9;font-size:1.1rem}
+.card{background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.4);border-radius:28px;padding:24px 18px;max-width:560px;margin:auto;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.nurse{font-size:90px;display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+.heart{font-size:80px;display:inline-block;filter:drop-shadow(0 0 18px #fff);animation:beat .9s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.35)}40%{transform:scale(1.05)}60%{transform:scale(1.25)}}
+.ekg{width:90%;max-width:420px;height:50px;margin:6px auto}
+.ekg path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;stroke-dashoffset:400;animation:ekg 2.2s linear infinite;filter:drop-shadow(0 0 6px #fff)}
+@keyframes ekg{to{stroke-dashoffset:-400}}
+.buttons{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:22px;flex-wrap:wrap;min-height:110px}
+button{border:none;border-radius:60px;cursor:pointer;font-weight:800;color:#fff;transition:all .25s}
+#yes{background:linear-gradient(135deg,#00e676,#00c853);font-size:22px;padding:14px 34px;box-shadow:0 0 25px rgba(0,230,118,.8);animation:glow 1.4s infinite}
+@keyframes glow{50%{box-shadow:0 0 45px rgba(0,230,118,1)}}
+#no{background:#455a64;font-size:20px;padding:12px 28px}
+.floaty{position:fixed;bottom:-60px;pointer-events:none;animation:floatUp 4.5s linear forwards;z-index:50}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.face{font-size:150px;display:inline-block;animation:wobble 1.2s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.eyeroll{animation:roll 1.4s ease-in-out}
+@keyframes roll{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.3)}100%{transform:rotate(360deg) scale(1)}}
+.swipe{animation:swipe .9s ease-in forwards}
+@keyframes swipe{to{transform:translateX(130vw) rotate(35deg);opacity:0}}
+.pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+
+/* ===== SCREEN 3: CARTOON RUNNING TOWARD YOU (front view) ===== */
+.stage{position:relative;height:60vh;min-height:340px;perspective:700px;overflow:hidden}
+.ground{position:absolute;left:-20%;right:-20%;bottom:0;height:42%;background:linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.35));transform:rotateX(60deg);transform-origin:bottom}
+.runWrap{position:absolute;left:50%;bottom:6%;width:200px;height:300px;margin-left:-100px;transform-origin:50% 100%;animation:approach 4s cubic-bezier(.3,.1,.6,1) forwards}
+@keyframes approach{0%{transform:scale(.12) translateY(0)}100%{transform:scale(1.15) translateY(0)}}
+.hero{width:100%;height:100%;animation:stomp .4s ease-in-out infinite}
+@keyframes stomp{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.armL{transform-origin:62px 120px;animation:swingL .4s ease-in-out infinite alternate}
+.armR{transform-origin:138px 120px;animation:swingR .4s ease-in-out infinite alternate}
+@keyframes swingL{from{transform:rotate(35deg)}to{transform:rotate(-35deg)}}
+@keyframes swingR{from{transform:rotate(-35deg)}to{transform:rotate(35deg)}}
+.legL{transform-origin:82px 185px;animation:stepL .4s ease-in-out infinite alternate}
+.legR{transform-origin:118px 185px;animation:stepR .4s ease-in-out infinite alternate}
+@keyframes stepL{from{transform:translateY(0)}to{transform:translateY(-16px)}}
+@keyframes stepR{from{transform:translateY(-16px)}to{transform:translateY(0)}}
+.blink{transform-origin:center;animation:blink 2s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.shadowBlob{position:absolute;left:50%;bottom:4%;width:180px;height:26px;margin-left:-90px;background:rgba(0,0,0,.3);border-radius:50%;filter:blur(6px);animation:approach 4s cubic-bezier(.3,.1,.6,1) forwards;transform-origin:50% 50%}
+.bubble{background:#fff;color:#c2185b;border-radius:22px;padding:12px 22px;display:inline-block;font-size:clamp(1.3rem,4vw,2rem);font-weight:800;box-shadow:0 8px 25px rgba(0,0,0,.3);margin-top:8px;animation:pop .7s 3.6s both}
+
+/* ===== SCREEN 4: AUDI DRIVING TOWARD YOU (front view) ===== */
+.roadStage{position:relative;height:62vh;min-height:360px;overflow:hidden;perspective:600px;margin-top:6px}
+.roadSurface{position:absolute;left:50%;bottom:0;width:140%;height:60%;margin-left:-70%;background:#2b2b3a;transform:rotateX(68deg);transform-origin:bottom;overflow:hidden;box-shadow:inset 0 0 60px rgba(0,0,0,.6)}
+.roadSurface::before{content:'';position:absolute;left:49%;top:0;bottom:0;width:2%;background:repeating-linear-gradient(180deg,#fff 0 40px,transparent 40px 90px);animation:dashMove .5s linear infinite}
+@keyframes dashMove{to{background-position:0 90px}}
+.sun{position:absolute;left:50%;top:6%;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:radial-gradient(circle,#fff6b0,#ffb347 60%,transparent 70%);opacity:.85}
+.audiFront{position:absolute;left:50%;bottom:8%;width:360px;margin-left:-180px;transform-origin:50% 100%;animation:audiApproach 5.5s cubic-bezier(.25,.1,.4,1) forwards}
+@keyframes audiApproach{0%{transform:scale(.1);opacity:.4}85%{transform:scale(1)}100%{transform:scale(1)}}
+.audiFront svg{width:100%;display:block;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5));animation:rumble .15s linear infinite}
+@keyframes rumble{50%{transform:translateY(-1.5px)}}
+.hl{animation:hlPulse 1s ease-in-out infinite}
+@keyframes hlPulse{50%{opacity:.75}}
+.banner{position:absolute;left:50%;top:-8px;transform:translateX(-50%) rotate(-3deg);background:#fff;color:#c2185b;border:3px dashed #c2185b;border-radius:12px;padding:6px 18px;font-weight:900;font-size:clamp(1rem,3.2vw,1.5rem);white-space:nowrap;opacity:0;animation:pop .6s 5.4s both,leave 1s 8.5s forwards}
+@keyframes leave{to{opacity:0}}
+.final{font-size:clamp(1.8rem,6vw,3rem);font-weight:900;margin-top:10px;text-shadow:0 0 25px #fff;animation:pop .7s 5.6s both}
+.driveAway{animation:audiApproach 5.5s cubic-bezier(.25,.1,.4,1) forwards,away 2s 8.6s ease-in forwards !important}
+@keyframes away{to{transform:scale(.05) translateY(-80px);opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1"><div class="card">
+<div class="nurse">👩‍⚕️🩺</div><br>
+<span class="heart">❤️</span>
+<svg class="ekg" viewBox="0 0 400 50"><path d="M0 25 H120 L140 25 L155 5 L175 45 L190 25 H260 L275 25 L290 10 L305 40 L320 25 H400"/></svg>
+<h1>Victorious, do you want to date me?</h1>
+<div class="sub">Doctor's orders: choose wisely 😌</div>
+<div class="buttons"><button id="yes">Yes 💖</button><button id="no">No</button></div>
+</div></div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+<div class="face pop" id="faceEl">😏</div>
+<h1 id="whyText">Why did it take so long?</h1>
+</div>
+
+<!-- SCREEN 3: cartoon runs toward you -->
+<div class="screen" id="s3">
+<div class="stage">
+<div class="ground"></div>
+<div class="shadowBlob"></div>
+<div class="runWrap">
+<svg class="hero" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+<!-- arms (behind body) -->
+<g class="armL"><rect x="40" y="118" width="22" height="80" rx="11" fill="#ff1744"/><circle cx="51" cy="202" r="15" fill="#ffcc99"/></g>
+<g class="armR"><rect x="138" y="118" width="22" height="80" rx="11" fill="#ff1744"/><circle cx="149" cy="202" r="15" fill="#ffcc99"/></g>
+<!-- legs -->
+<g class="legL"><rect x="68" y="170" width="28" height="90" rx="12" fill="#283593"/><ellipse cx="80" cy="270" rx="24" ry="14" fill="#fff" stroke="#ddd" stroke-width="2"/></g>
+<g class="legR"><rect x="104" y="170" width="28" height="90" rx="12" fill="#1a237e"/><ellipse cx="120" cy="270" rx="24" ry="14" fill="#fff" stroke="#ddd" stroke-width="2"/></g>
+<!-- torso -->
+<rect x="58" y="112" width="84" height="82" rx="26" fill="#ff1744"/>
+<path d="M85 112 L100 140 L115 112 Z" fill="#fff"/>
+<!-- head -->
+<circle cx="100" cy="62" r="52" fill="#ffcc99"/>
+<!-- hair -->
+<path d="M48 56 Q52 8 100 8 Q148 8 152 56 Q130 30 100 34 Q70 30 48 56Z" fill="#2b2b2b"/>
+<!-- ears -->
+<circle cx="48" cy="68" r="9" fill="#f5b783"/><circle cx="152" cy="68" r="9" fill="#f5b783"/>
+<!-- eyes facing you -->
+<g class="blink"><ellipse cx="80" cy="64" rx="12" ry="15" fill="#fff"/><ellipse cx="120" cy="64" rx="12" ry="15" fill="#fff"/><circle cx="82" cy="67" r="7" fill="#222"/><circle cx="118" cy="67" r="7" fill="#222"/><circle cx="84" cy="64" r="2.5" fill="#fff"/><circle cx="120" cy="64" r="2.5" fill="#fff"/></g>
+<!-- brows + cheeks + big smile -->
+<path d="M68 44 Q80 36 92 44" stroke="#2b2b2b" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M108 44 Q120 36 132 44" stroke="#2b2b2b" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="64" cy="86" r="9" fill="#ff8a80" opacity=".7"/><circle cx="136" cy="86" r="9" fill="#ff8a80" opacity=".7"/>
+<path d="M72 90 Q100 124 128 90 Q100 98 72 90Z" fill="#b71c1c"/>
+<path d="M80 93 Q100 104 120 93 L118 97 Q100 106 82 97Z" fill="#fff"/>
+</svg>
+</div>
+</div>
+<div class="bubble">Don't worry, I'm here 🥰</div>
+</div>
+
+<!-- SCREEN 4: Audi drives toward you -->
+<div class="screen" id="s4">
+<h1>Victorious + Me = 💍</h1>
+<div class="roadStage">
+<div class="sun"></div>
+<div class="roadSurface"></div>
+<div class="audiFront" id="audi">
+<div class="banner">JUST MARRIED</div>
+<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d4d"/><stop offset=".55" stop-color="#c4001d"/><stop offset="1" stop-color="#6d0010"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8efff"/><stop offset="1" stop-color="#456a8a"/></linearGradient>
+<radialGradient id="lamp"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#fffbd0"/><stop offset="1" stop-color="#ffe680"/></radialGradient>
+</defs>
+<!-- ground shadow -->
+<ellipse cx="180" cy="206" rx="160" ry="12" fill="rgba(0,0,0,.45)"/>
+<!-- tyres -->
+<rect x="22" y="146" width="40" height="62" rx="10" fill="#111"/>
+<rect x="298" y="146" width="40" height="62" rx="10" fill="#111"/>
+<!-- lower body + bumper -->
+<path d="M30 150 Q30 118 60 112 L300 112 Q330 118 330 150 L330 190 Q330 198 320 198 L40 198 Q30 198 30 190 Z" fill="url(#paint)"/>
+<!-- hood / roof / windscreen -->
+<path d="M70 112 L96 52 Q100 40 118 38 L242 38 Q260 40 264 52 L290 112 Z" fill="url(#paint)"/>
+<path d="M104 108 L122 56 Q125 50 134 50 L226 50 Q235 50 238 56 L256 108 Z" fill="url(#glass)"/>
+<path d="M180 50 L180 108" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+<!-- hood shine -->
+<path d="M84 110 Q180 96 276 110" stroke="rgba(255,255,255,.5)" stroke-width="3" fill="none"/>
+<!-- wing mirrors -->
+<rect x="62" y="96" width="22" height="14" rx="5" fill="#a30019"/><rect x="276" y="96" width="22" height="14" rx="5" fill="#a30019"/>
+<!-- headlights -->
+<g class="hl">
+<path d="M44 128 Q44 118 70 118 L124 124 Q132 136 118 142 L56 144 Q44 144 44 128Z" fill="url(#lamp)" stroke="#fff" stroke-width="2"/>
+<path d="M316 128 Q316 118 290 118 L236 124 Q228 136 242 142 L304 144 Q316 144 316 128Z" fill="url(#lamp)" stroke="#fff" stroke-width="2"/>
+<circle cx="88" cy="131" r="9" fill="#fff"/><circle cx="272" cy="131" r="9" fill="#fff"/>
+</g>
+<!-- grille -->
+<path d="M134 128 L226 128 L220 172 L140 172 Z" fill="#0e0e0e" stroke="#555" stroke-width="3"/>
+<g stroke="#444" stroke-width="2"><line x1="138" y1="140" x2="222" y2="140"/><line x1="139" y1="152" x2="221" y2="152"/><line x1="140" y1="163" x2="220" y2="163"/></g>
+<!-- four rings -->
+<g fill="none" stroke="#f2f2f2" stroke-width="3.5"><circle cx="150" cy="114" r="9"/><circle cx="165" cy="114" r="9"/><circle cx="180" cy="114" r="9"/><circle cx="195" cy="114" r="9"/></g>
+<!-- air intakes + number plate -->
+<rect x="56" y="166" width="66" height="22" rx="6" fill="#111"/><rect x="238" y="166" width="66" height="22" rx="6" fill="#111"/>
+<rect x="146" y="178" width="68" height="16" rx="3" fill="#fff" stroke="#999"/><text x="180" y="190" font-size="11" font-weight="800" fill="#222" text-anchor="middle" font-family="Arial">VICTORIOUS</text>
+</svg>
+</div>
+</div>
+<div class="final">Just married! 🚗💍💕</div>
+</div>
+
+<script>
+const yes=document.getElementById('yes'),no=document.getElementById('no');
+let size=22,scale=0;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function hearts(n){
+for(let i=0;i<n;i++){
+const h=document.createElement('div');h.className='floaty';
+h.textContent=['💖','💕','❤️','💗','💓','✨'][Math.floor(Math.random()*6)];
+h.style.left=Math.random()*100+'vw';h.style.fontSize=(20+Math.random()*40)+'px';
+h.style.animationDelay=Math.random()*2+'s';
+document.body.appendChild(h);setTimeout(()=>h.remove(),8000);
+}
+}
+no.addEventListener('click',()=>{
+scale++;size+=20;
+yes.style.fontSize=size+'px';
+yes.style.padding=(14+scale*8)+'px '+(34+scale*14)+'px';
+no.style.fontSize=Math.max(6,20-scale*2)+'px';
+if(scale>=8){
+no.style.display='none';
+Object.assign(yes.style,{position:'fixed',inset:'0',width:'100%',height:'100%',borderRadius:'0',zIndex:'10',fontSize:'20vw'});
+}
+});
+yes.addEventListener('click',()=>{
+yes.style.zIndex='0';
+hearts(30);
+show('s2');
+const face=document.getElementById('faceEl');
+setTimeout(()=>{face.textContent='🙄';face.classList.add('eyeroll');},900);
+setTimeout(()=>{face.classList.add('swipe');document.getElementById('whyText').classList.add('swipe');},3000);
+setTimeout(()=>{show('s3');hearts(20);},4000);
+setTimeout(()=>{show('s4');hearts(25);},9000);
+setTimeout(()=>{document.getElementById('audi').classList.add('driveAway');},9000);
+});
+</script>
+</body>
+</html>
